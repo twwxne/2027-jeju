@@ -748,7 +748,8 @@
   }
   .itin-time{
     flex:none;
-    width:64px;
+    min-width:64px;
+    white-space:nowrap;
     font-size:0.8rem;
     color: var(--teal);
   }
@@ -1877,7 +1878,9 @@
   // ---- Daily itinerary (每日行程) ----
   const itineraryData = [
     { key:'d1', label:'第一天', y:2027, m:3, d:22, items:[] },
-    { key:'d2', label:'第二天', y:2027, m:3, d:23, items:[] },
+    { key:'d2', label:'第二天', y:2027, m:3, d:23, items:[
+      { time:'10:00-13:00', title:'宇進解酒湯+七星街' },
+    ] },
     { key:'d3', label:'第三天', y:2027, m:3, d:24, items:[] },
     { key:'d4', label:'第四天', y:2027, m:3, d:25, items:[] },
     { key:'d5', label:'第五天', y:2027, m:3, d:26, items:[] },
