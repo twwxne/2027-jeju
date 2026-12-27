@@ -40,7 +40,6 @@ https://twwxne.github.io/2027-jeju/
   name: '宇進解酒湯',            // 中文店名
   nameKr: '우진해장국',          // 韓文店名，顯示在店名旁
   address: '제주 제주시 서사로 11', // 字串；多間分店用陣列
-  avgCost: '400~500',            // 只寫數字，前面的「人均」標籤由程式加
   note: '備註文字',              // 顯示成可展開的「備註」，換行用 <br>
   image: 'data:image/jpeg;base64,...', // 照片（見下）
   mapUrl: 'https://map.naver.com/...', // 「地圖」按鍵
