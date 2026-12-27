@@ -1434,6 +1434,14 @@
     });
   }
 
+  // 手機開 map.naver.com 會跳進 APP 但不會打開店家，所以手機改連店家的手機版網頁
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  function mapHref(url){
+    const m = isMobile && url.match(/map\.naver\.com\/p\/.*?place\/(\d+)/);
+    return m ? `https://m.place.naver.com/place/${m[1]}/home` : url;
+  }
+
   const foodMapData = {
     central: { label: '中部', items: [
       {
@@ -1617,7 +1625,7 @@
       `;
     }
     const mapLinksArr = item.mapLinks ? item.mapLinks : (item.mapUrl ? [{ label:'地圖', url:item.mapUrl }] : []);
-    const mapLinksHtml = mapLinksArr.map(m => `<a class="map-link mono" href="${m.url}" target="_blank" rel="noopener">${m.label}</a>`).join('');
+    const mapLinksHtml = mapLinksArr.map(m => `<a class="map-link mono" href="${mapHref(m.url)}" target="_blank" rel="noopener">${m.label}</a>`).join('');
     const waitlistLink = item.catchtableUrl ? `<a class="map-link mono" href="${item.catchtableUrl}" target="_blank" rel="noopener">候位</a>` : '';
     const linksRow = (mapLinksHtml || waitlistLink) ? `<div class="food-links">${mapLinksHtml}${waitlistLink}</div>` : '';
     const imageBlock = item.image ? `<div class="food-image"><img src="${item.image}" alt="${item.name || ''}" loading="lazy"></div>` : '';
