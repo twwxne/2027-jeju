@@ -640,6 +640,14 @@
     font-style:italic;
     color: rgba(246,239,226,0.5);
   }
+  .lodging-dates{
+    display:inline-block;
+    white-space:nowrap;
+    margin-left:0.4rem;
+    font-size:0.72rem;
+    font-weight:400;
+    color: var(--tangerine);
+  }
   .food-address{
     display:flex;
     align-items:flex-start;
@@ -1643,7 +1651,7 @@
     return `
       <div class="food-card">
         <div class="food-card-content">
-          <div class="name display">${item.name || ''}${item.nameKr ? ` <span class="food-name-kr">${item.nameKr}</span>` : ''}</div>
+          <div class="name display">${item.name || ''}${item.nameKr ? ` <span class="food-name-kr">${item.nameKr}</span>` : ''}${item.dates ? ` <span class="lodging-dates mono">${item.dates}</span>` : ''}</div>
           ${addressBlock}
           ${item.type ? `<div class="meta mono">${item.type}</div>` : ''}
           ${item.note ? `<details class="food-hours"><summary>備註</summary><div class="remark-content">${item.note}</div></details>` : ''}
@@ -1732,14 +1740,14 @@
   ];
 
   function renderLodging(){
-    const dateText = d => fmt(d.y, d.m, d.d).text;
+    const dateText = d => `${d.m}/${d.d} ${fmt(d.y, d.m, d.d).text.split(' ')[1]}`;
     panel.innerHTML = `
       <span class="panel-eyebrow"><span class="dot"></span>Now Viewing</span>
       <h3 class="display">住宿資訊</h3>
       <div class="food-list">${lodgingData.map(x => renderFoodCard({
         ...x,
         name: x.name || '住宿',
-        type: `${dateText(x.checkIn)} – ${dateText(x.checkOut)}`,
+        dates: `${dateText(x.checkIn)} – ${dateText(x.checkOut)}`,
       })).join('')}</div>
     `;
   }
