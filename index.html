@@ -1718,6 +1718,31 @@
     return '';
   }
 
+  // ---- 住宿資訊 ----
+  const lodgingData = [
+    {
+      checkIn: { y:2027, m:3, d:23 },
+      checkOut: { y:2027, m:3, d:25 },
+      name: '',
+      nameKr: '',
+      address: '',
+      mapUrl: 'https://map.naver.com/p/entry/place/38720014?c=17.80,0,0,0,dh&amp;placePath=%2Fhome%3FbookmarkId%3D5080341514%26from%3Dmap%26fromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202612300052%26locale%3Dko%26svcName%3Dmap_pcv5%26businessCategory%3Dpension',
+    },
+  ];
+
+  function renderLodging(){
+    const dateText = d => fmt(d.y, d.m, d.d).text;
+    panel.innerHTML = `
+      <span class="panel-eyebrow"><span class="dot"></span>Now Viewing</span>
+      <h3 class="display">住宿資訊</h3>
+      <div class="food-list">${lodgingData.map(x => renderFoodCard({
+        ...x,
+        name: x.name || '住宿',
+        type: `${dateText(x.checkIn)} – ${dateText(x.checkOut)}`,
+      })).join('')}</div>
+    `;
+  }
+
   function renderTransport(){
     const listHTML = transportData.length
       ? transportData.map(renderTransportCard).join('')
@@ -1970,6 +1995,8 @@
       renderFoodMap();
     } else if (key === 'transport'){
       renderTransport();
+    } else if (key === 'food'){
+      renderLodging();
     } else if (key === 'packing'){
       renderLedger();
     } else {
